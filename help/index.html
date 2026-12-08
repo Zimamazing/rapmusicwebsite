@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Help — R&P Music</title>
+<link rel="icon" href="/icon.png?v=2026-05-26">
+<style>
+  :root {
+    --c: #dc2626; --d: #f97316; --e: #fde047; --f: #22c55e;
+    --g: #3b82f6; --a: #a855f7; --b: #ec4899;
+    --bg: #fffdf9; --text: #1a1a1a; --text2: #666; --border: #e5e5e5; --accent: #bae6fd;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; line-height: 1.6; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .rainbow { display: flex; height: 6px; }
+  .rainbow span { flex: 1; }
+  .rainbow span:nth-child(1) { background: var(--c); }
+  .rainbow span:nth-child(2) { background: var(--d); }
+  .rainbow span:nth-child(3) { background: var(--e); }
+  .rainbow span:nth-child(4) { background: var(--f); }
+  .rainbow span:nth-child(5) { background: var(--g); }
+  .rainbow span:nth-child(6) { background: var(--a); }
+  .rainbow span:nth-child(7) { background: var(--b); }
+  .container { max-width: 680px; margin: 0 auto; padding: 32px 24px 80px; }
+  .back { color: var(--text2); font-size: 14px; }
+  .back:hover { color: var(--text); }
+  h1 { font-size: clamp(30px, 4.5vw, 40px); font-weight: 800; margin: 28px 0 20px; letter-spacing: -0.01em; }
+  h2 { font-size: 18px; font-weight: 700; margin: 28px 0 6px; }
+  p { margin-bottom: 10px; color: var(--text); }
+
+  .box { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 22px; margin: 20px 0 8px; }
+  .addr { font-size: clamp(18px, 4.4vw, 24px); font-weight: 700; word-break: break-all; margin-bottom: 16px; user-select: all; }
+  .btns { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn { display: inline-block; border: 0; cursor: pointer; font: inherit; font-weight: 700; padding: 12px 18px; border-radius: 12px; background: #1a1a1a; color: #fff; text-decoration: none; }
+  .btn.alt { background: var(--accent); color: #1a1a1a; }
+  .btn:hover { text-decoration: none; opacity: .88; }
+  .small { color: var(--text2); font-size: 14px; margin-top: 14px; }
+</style>
+<script>
+/* Web analytics (Cloudflare) — loaded here instead of Cloudflare's automatic
+   injection so the owner's own devices are never counted (2026-09-24).
+   Opening any page once with ?owner=<word> marks that browser as the
+   owner's; only the word's SHA-256 is stored here. */
+(function () {
+  var TOKEN = '7c17140bb4c54274bc8154a3dd5f89e4';
+  var OWNER_HASH = 'e3b0485486595c4809cda0d11c1003637dac9601a47861c02ce5420bc32d53f2';
+  var KEY = 'rpm_owner_no_count';
+  function isOwner() { try { return localStorage.getItem(KEY) === '1'; } catch (e) { return false; } }
+  function load() {
+    if (isOwner()) return;
+    var s = document.createElement('script');
+    s.defer = true;
+    s.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+    s.setAttribute('data-cf-beacon', JSON.stringify({ token: TOKEN, spa: true }));
+    document.head.appendChild(s);
+  }
+  function note(text) {
+    var show = function () {
+      var d = document.createElement('div');
+      d.textContent = text;
+      d.style.cssText = 'position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:99999;background:#222;color:#fff;font:600 15px system-ui,sans-serif;padding:10px 18px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.25)';
+      document.body.appendChild(d);
+      setTimeout(function () { d.remove(); }, 4000);
+    };
+    if (document.body) show(); else document.addEventListener('DOMContentLoaded', show);
+  }
+  var word = null;
+  try { word = new URLSearchParams(location.search).get('owner'); } catch (e) {}
+  if (!word || !(window.crypto && crypto.subtle)) { load(); return; }
+  crypto.subtle.digest('SHA-256', new TextEncoder().encode(word)).then(function (buf) {
+    var hex = Array.prototype.map.call(new Uint8Array(buf), function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
+    if (hex === OWNER_HASH) {
+      try { localStorage.setItem(KEY, '1'); } catch (e) {}
+      note(isOwner() ? 'Owner: not counted \u2713' : 'Could not save \u2014 this browser blocks storage');
+      try { var u = new URL(location.href); u.searchParams.delete('owner'); history.replaceState(null, '', u.pathname + u.search + u.hash); } catch (e) {}
+    }
+    load();
+  }, load);
+})();
+</script>
+</head>
+<body>
+<div class="rainbow"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+<div class="container">
+  <a href="/" class="back">&larr; Back to home</a>
+  <h1>Help</h1>
+
+  <p>Something not working, or a question? Write to us. We read every message.</p>
+
+  <div class="box">
+    <div class="addr" id="addr"></div>
+    <div class="btns">
+      <button class="btn" id="copy" type="button">Copy email address</button>
+      <a class="btn alt" id="gmail" href="#" target="_blank" rel="noopener">Open in Gmail</a>
+      <a class="btn alt" id="mailapp" href="#">Open my mail app</a>
+    </div>
+    <p class="small">No mail app on this device, or it doesn&rsquo;t open? Use <strong>Copy</strong> or <strong>Open in Gmail</strong>.</p>
+  </div>
+  <noscript><p>Email: readandplaymusicapp [at] gmail [dot] com</p></noscript>
+</div>
+
+<script>
+/* The address is put together here, not written out in the page, so it is not
+   scraped from the page source (and Cloudflare's email scrambler leaves it alone). */
+(function () {
+  var addr = ['readandplaymusicapp', 'gmail.com'].join('@');
+  var subject = encodeURIComponent('Help with R&P Music');
+  document.getElementById('addr').textContent = addr;
+  document.getElementById('gmail').href = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(addr) + '&su=' + subject;
+  document.getElementById('mailapp').href = 'mailto:' + addr + '?subject=' + subject;
+  var btn = document.getElementById('copy');
+  function done() { btn.textContent = 'Copied \u2713'; setTimeout(function () { btn.textContent = 'Copy email address'; }, 2200); }
+  function fallback() {
+    var t = document.createElement('textarea');
+    t.value = addr; t.setAttribute('readonly', ''); t.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+    document.body.appendChild(t); t.select();
+    try { document.execCommand('copy'); done(); } catch (e) { btn.textContent = 'Press and hold the address to copy'; }
+    document.body.removeChild(t);
+  }
+  btn.addEventListener('click', function () {
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(addr).then(done, fallback);
+    else fallback();
+  });
+})();
+</script>
+</body>
+</html>
