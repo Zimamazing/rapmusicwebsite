@@ -27,7 +27,7 @@ Choose Cancel, then open the song again from Library to get the latest version.`
           --accent: #bae6fd; --accent-dim: #bae6fd; --select: #d97706;
           --text: #1a1a1a; --text2: #666;
           --danger: #dc2626; --green: #16a34a;
-          --c-color: #dc2626; --d-color: #ea580c; --e-color: #eab308; /* title-card yellow: neon #fde047 vanished without the black outline (owner 2026-10-19) */
+          --c-color: #dc2626; --d-color: #ea580c; --e-color: #ffd52d; /* title-card yellow: neon #fde047 vanished without the black outline (owner 2026-10-19) */
           --f-color: #22c55e; --g-color: #3b82f6; --a-color: #a855f7; --b-color: #ec4899;
           --border: #d4d4d8;
         }
